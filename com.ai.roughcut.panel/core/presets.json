@@ -1,0 +1,633 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2024-01-15T10:00:00Z",
+  "categories": [
+    {
+      "id": "interview",
+      "name": "Interview & Talk Show",
+      "icon": "🎙️",
+      "description": "Optimized for interviews, podcasts, and talk shows with multiple speakers",
+      "presets": [
+        {
+          "id": "interview-clean",
+          "name": "Clean Interview",
+          "mode": "balanced",
+          "prompt": "Analyze this interview transcript and identify segments to keep. Focus on:\n1. Complete questions and answers (keep both)\n2. Remove long pauses, filler words (um, uh, like), and false starts\n3. Keep emotional moments and laughter that add value\n4. Remove technical discussions, off-topic tangents\n5. Preserve natural flow between Q&A pairs\n6. Keep speaker introductions and sign-offs\n\nTarget a concise version that maintains the core conversation while removing dead air.",
+          "rules": {
+            "keepMarkers": true,
+            "keepSpeakers": "all",
+            "removeSilence": true,
+            "removeFiller": true,
+            "preserveOrder": true,
+            "minSegmentDuration": 3,
+            "maxGapBetweenQA": 2
+          },
+          "targetDurationRatio": 0.75,
+          "tags": ["interview", "podcast", "clean", "professional"]
+        },
+        {
+          "id": "interview-highlights",
+          "name": "Best Moments",
+          "mode": "aggressive",
+          "prompt": "Extract only the most impactful moments from this interview:\n1. Identify controversial or surprising statements\n2. Keep emotional reactions and powerful quotes\n3. Remove setup questions unless essential for context\n4. Cut all small talk, greetings, and pleasantries\n5. Focus on soundbites that work standalone\n6. Prioritize moments with high engagement potential\n\nCreate a highlight reel that captures the essence in minimal time.",
+          "rules": {
+            "keepMarkers": false,
+            "keepSpeakers": "answerer",
+            "removeSilence": true,
+            "removeFiller": true,
+            "preserveOrder": false,
+            "minSegmentDuration": 5,
+            "maxSegments": 10
+          },
+          "targetDurationRatio": 0.4,
+          "tags": ["highlights", "viral", "shorts", "clips"]
+        },
+        {
+          "id": "interview-deep",
+          "name": "Deep Dive Preserved",
+          "mode": "safe",
+          "prompt": "Preserve the full depth of this conversation while removing only unnecessary elements:\n1. Keep all substantive discussion intact\n2. Remove only obvious mistakes, retakes, and interruptions\n3. Trim long pauses but maintain natural rhythm\n4. Keep context-setting questions even if lengthy\n5. Preserve nuanced explanations and follow-ups\n6. Maintain all technical or complex topic discussions\n\nPriority is completeness over brevity. Only cut what truly adds no value.",
+          "rules": {
+            "keepMarkers": true,
+            "keepSpeakers": "all",
+            "removeSilence": "long-only",
+            "removeFiller": "minimal",
+            "preserveOrder": true,
+            "minSegmentDuration": 10,
+            "protectTopics": ["technical", "explanation", "story"]
+          },
+          "targetDurationRatio": 0.9,
+          "tags": ["archive", "complete", "documentary", "educational"]
+        }
+      ]
+    },
+    {
+      "id": "vlog",
+      "name": "Vlog & Personal Content",
+      "icon": "📹",
+      "description": "Perfect for YouTube vlogs, travel content, and personal storytelling",
+      "presets": [
+        {
+          "id": "vlog-pacing",
+          "name": "Fast-Paced Vlog",
+          "mode": "aggressive",
+          "prompt": "Create a dynamic, fast-paced vlog edit:\n1. Keep only active moments - walking, doing, showing\n2. Remove all static talking heads unless critical\n3. Cut transitions between locations aggressively\n4. Keep B-roll overlays and remove redundant narration\n5. Remove setup explanations ('Now I'm going to...')\n6. Prioritize visual storytelling over verbal\n7. Keep hooks in first 3 seconds of each segment\n\nMatch the energy of popular YouTube vlogs with quick cuts and constant movement.",
+          "rules": {
+            "keepMarkers": false,
+            "keepSpeakers": "narrator",
+            "removeSilence": true,
+            "removeFiller": true,
+            "preserveOrder": true,
+            "minSegmentDuration": 2,
+            "maxSegmentDuration": 15,
+            "preferVisualSegments": true
+          },
+          "targetDurationRatio": 0.5,
+          "tags": ["vlog", "youtube", "fast", "dynamic"]
+        },
+        {
+          "id": "vlog-story",
+          "name": "Storytelling Vlog",
+          "mode": "balanced",
+          "prompt": "Craft a cohesive narrative from this vlog footage:\n1. Identify the story arc (setup, journey, climax, resolution)\n2. Keep segments that advance the story\n3. Remove repetitive activities or similar shots\n4. Preserve emotional beats and personal reflections\n5. Keep establishing shots for location context\n6. Maintain voiceover that provides continuity\n7. Cut mundane activities (eating, waiting, transit) unless funny/interesting\n\nFocus on creating an engaging story, not just documenting events.",
+          "rules": {
+            "keepMarkers": true,
+            "keepSpeakers": "all",
+            "removeSilence": true,
+            "removeFiller": true,
+            "preserveOrder": true,
+            "minSegmentDuration": 4,
+            "protectStoryBeats": ["hook", "conflict", "resolution"],
+            "narrativeFlow": true
+          },
+          "targetDurationRatio": 0.65,
+          "tags": ["story", "narrative", "cinematic", "youtube"]
+        },
+        {
+          "id": "vlog-travel",
+          "name": "Travel Montage Style",
+          "mode": "aggressive",
+          "prompt": "Transform this into a travel montage with minimal dialogue:\n1. Prioritize scenic shots and location reveals\n2. Keep brief narration only for essential context\n3. Remove all technical camera talk or setup\n4. Cut to music-friendly segment lengths (4-8 seconds)\n5. Keep reactions to new experiences\n6. Preserve text overlay opportunities\n7. Remove restaurant/food scenes unless visually stunning\n\nCreate a visually-driven piece that could work with music overlay.",
+          "rules": {
+            "keepMarkers": false,
+            "keepSpeakers": "minimal",
+            "removeSilence": true,
+            "removeFiller": true,
+            "preserveOrder": false,
+            "minSegmentDuration": 3,
+            "maxSegmentDuration": 8,
+            "preferBRoll": true,
+            "musicSyncFriendly": true
+          },
+          "targetDurationRatio": 0.45,
+          "tags": ["travel", "montage", "visual", "music"]
+        }
+      ]
+    },
+    {
+      "id": "news",
+      "name": "News & Documentary",
+      "icon": "📰",
+      "description": "Professional editing for news packages, reports, and documentary content",
+      "presets": [
+        {
+          "id": "news-package",
+          "name": "TV News Package",
+          "mode": "balanced",
+          "prompt": "Edit this into a broadcast-ready news package:\n1. Follow inverted pyramid structure (most important first)\n2. Keep soundbites under 15 seconds each\n3. Remove reporter standups unless essential transition\n4. Preserve factual accuracy - don't cut mid-sentence on key facts\n5. Keep natural sound (nat sound) bridges between segments\n6. Remove hedging language ('I think', 'maybe', 'possibly')\n7. Maintain attribution and source credibility\n8. Cut redundancy - each soundbite should add new information\n\nMatch AP broadcast style: clear, concise, authoritative.",
+          "rules": {
+            "keepMarkers": true,
+            "keepSpeakers": "sources",
+            "removeSilence": true,
+            "removeFiller": true,
+            "preserveOrder": false,
+            "minSegmentDuration": 3,
+            "maxSoundbiteDuration": 15,
+            "factCheckMode": true,
+            "attributionRequired": true
+          },
+          "targetDurationRatio": 0.6,
+          "tags": ["news", "broadcast", "journalism", "professional"]
+        },
+        {
+          "id": "docu-narrative",
+          "name": "Documentary Narrative",
+          "mode": "safe",
+          "prompt": "Shape this into a compelling documentary sequence:\n1. Build around character arcs and emotional journeys\n2. Keep contradictory viewpoints for balance\n3. Preserve historical context and background\n4. Remove technical jargon unless explained\n5. Keep observational moments (show don't tell)\n6. Maintain chronological clarity unless flashbacks serve story\n7. Protect expert testimony and eyewitness accounts\n8. Preserve ambient sound for atmosphere\n\nPrioritize truth and nuance over speed. This is long-form storytelling.",
+          "rules": {
+            "keepMarkers": true,
+            "keepSpeakers": "all",
+            "removeSilence": "long-only",
+            "removeFiller": "minimal",
+            "preserveOrder": true,
+            "minSegmentDuration": 8,
+            "protectContext": true,
+            "balanceViewpoints": true,
+            "emotionalArc": true
+          },
+          "targetDurationRatio": 0.8,
+          "tags": ["documentary", "longform", "narrative", "cinema"]
+        },
+        {
+          "id": "news-social",
+          "name": "Social Media News Clip",
+          "mode": "aggressive",
+          "prompt": "Create a viral-worthy news clip for social media:\n1. Start with the most shocking/important statement (hook in 2 seconds)\n2. Cut all context that isn't absolutely essential\n3. Keep only one core message/story\n4. Remove all记者/reporter voiceover\n5. Use only the most impactful soundbites\n6. End with a memorable quote or call-to-action\n7. Optimize for vertical viewing (tight framing segments)\n8. Total length under 60 seconds ideal\n\nMake it scroll-stopping and shareable.",
+          "rules": {
+            "keepMarkers": false,
+            "keepSpeakers": "main-subject",
+            "removeSilence": true,
+            "removeFiller": true,
+            "preserveOrder": false,
+            "minSegmentDuration": 2,
+            "maxSegmentDuration": 8,
+            "hookFirst": true,
+            "verticalOptimized": true,
+            "maxTotalSeconds": 60
+          },
+          "targetDurationRatio": 0.3,
+          "tags": ["social", "viral", "tiktok", "reels", "shorts"]
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "name": "Educational & Tutorial",
+      "icon": "📚",
+      "description": "Optimized for online courses, tutorials, and educational content",
+      "presets": [
+        {
+          "id": "tutorial-step",
+          "name": "Step-by-Step Tutorial",
+          "mode": "safe",
+          "prompt": "Create a clear, instructional tutorial:\n1. Keep every step in the process - no skipping\n2. Remove mistakes, retakes, and 'let me try that again'\n3. Preserve explanations of WHY, not just HOW\n4. Cut lengthy setup or tool preparation unless critical\n5. Keep troubleshooting tips and common mistakes\n6. Remove off-topic anecdotes unless they illustrate a point\n7. Maintain clear transitions between steps\n8. Keep summary/recap sections\n\nClarity is more important than brevity. Students must be able to follow along.",
+          "rules": {
+            "keepMarkers": true,
+            "keepSpeakers": "instructor",
+            "removeSilence": "moderate",
+            "removeFiller": true,
+            "preserveOrder": true,
+            "minSegmentDuration": 5,
+            "protectSteps": true,
+            "keepWhyExplanations": true,
+            "chapterMarkers": true
+          },
+          "targetDurationRatio": 0.85,
+          "tags": ["tutorial", "education", "howto", "course"]
+        },
+        {
+          "id": "lecture-condense",
+          "name": "Lecture Condensed",
+          "mode": "balanced",
+          "prompt": "Condense this lecture while preserving learning outcomes:\n1. Identify key concepts and learning objectives\n2. Keep definitions and core principles intact\n3. Remove repetitive examples (keep best 1-2 per concept)\n4. Cut classroom management (roll call, tech issues, breaks)\n5. Preserve student questions that clarify concepts\n6. Remove tangential stories unless memorable teaching tool\n7. Keep summaries and key takeaways\n8. Maintain logical flow between topics\n\nCreate a study-friendly version that covers all exam-relevant material.",
+          "rules": {
+            "keepMarkers": true,
+            "keepSpeakers": "all",
+            "removeSilence": true,
+            "removeFiller": true,
+            "preserveOrder": true,
+            "minSegmentDuration": 8,
+            "protectConcepts": true,
+            "learningObjectives": true,
+            "removeClassroomChatter": true
+          },
+          "targetDurationRatio": 0.6,
+          "tags": ["lecture", "education", "study", "condensed"]
+        },
+        {
+          "id": "course-promo",
+          "name": "Course Preview/Trailer",
+          "mode": "aggressive",
+          "prompt": "Create an enticing course preview trailer:\n1. Extract the most valuable insights/teachings\n2. Show transformation ('before' problems, 'after' solutions)\n3. Keep instructor's most confident, engaging moments\n4. Remove all detailed explanations - just teasers\n5. Include student success moments if present\n6. End with clear value proposition\n7. Keep energy high throughout\n8. Target 60-90 seconds total\n\nSell the course, don't teach it. Create FOMO and curiosity.",
+          "rules": {
+            "keepMarkers": false,
+            "keepSpeakers": "instructor",
+            "removeSilence": true,
+            "removeFiller": true,
+            "preserveOrder": false,
+            "minSegmentDuration": 3,
+            "maxSegmentDuration": 10,
+            "highlightValue": true,
+            "showTransformation": true,
+            "maxTotalSeconds": 90
+          },
+          "targetDurationRatio": 0.25,
+          "tags": ["promo", "trailer", "marketing", "course"]
+        }
+      ]
+    },
+    {
+      "id": "corporate",
+      "name": "Corporate & Business",
+      "icon": "💼",
+      "description": "Professional editing for corporate communications, meetings, and presentations",
+      "presets": [
+        {
+          "id": "meeting-exec",
+          "name": "Executive Meeting Summary",
+          "mode": "balanced",
+          "prompt": "Create an executive summary of this meeting:\n1. Keep all decisions and action items\n2. Preserve who committed to what (accountability)\n3. Remove circular discussions that didn't lead anywhere\n4. Cut small talk, greetings, and technical difficulties\n5. Keep dissenting opinions if they changed the outcome\n6. Preserve timeline/deadline discussions\n7. Remove rehashing of already-decided topics\n8. Keep opening context and closing summaries\n\nFocus on what was decided, not how we got there. Enable FOMO-free catch-up.",
+          "rules": {
+            "keepMarkers": true,
+            "keepSpeakers": "all",
+            "removeSilence": true,
+            "removeFiller": true,
+            "preserveOrder": true,
+            "minSegmentDuration": 5,
+            "protectDecisions": true,
+            "protectActionItems": true,
+            "extractDeadlines": true
+          },
+          "targetDurationRatio": 0.5,
+          "tags": ["meeting", "corporate", "executive", "summary"]
+        },
+        {
+          "id": "presentation-polish",
+          "name": "Presentation Polish",
+          "mode": "safe",
+          "prompt": "Polish this presentation recording:\n1. Remove all 'um', 'uh', false starts, and restarts\n2. Keep all content points and data\n3. Cut audience interaction unless Q&A is included\n4. Remove slide transition fumbling\n5. Preserve jokes/anecdotes that landed (audience reaction)\n6. Cut failed jokes or awkward pauses\n7. Keep introduction and conclusion strong\n8. Maintain professional tone throughout\n\nCreate a version suitable for external sharing or archival.",
+          "rules": {
+            "keepMarkers": false,
+            "keepSpeakers": "presenter",
+            "removeSilence": "moderate",
+            "removeFiller": true,
+            "preserveOrder": true,
+            "minSegmentDuration": 8,
+            "protectContent": true,
+            "professionalTone": true,
+            "removeAudienceInteraction": true
+          },
+          "targetDurationRatio": 0.8,
+          "tags": ["presentation", "corporate", "polished", "external"]
+        },
+        {
+          "id": "training-compliance",
+          "name": "Compliance Training Complete",
+          "mode": "safe",
+          "prompt": "Preserve this compliance training in full with minimal cuts:\n1. Keep ALL policy statements verbatim - no paraphrasing\n2. Preserve all legal disclaimers and warnings\n3. Remove only technical glitches and restarts\n4. Keep all quiz/test question explanations\n5. Preserve scenario examples completely\n6. Cut only lengthy pauses between sections\n7. Maintain section headers and transitions\n8. Keep completion instructions and certification info\n\nLegal/compliance requirement: cannot omit required content. Err on side of inclusion.",
+          "rules": {
+            "keepMarkers": true,
+            "keepSpeakers": "all",
+            "removeSilence": "minimal",
+            "removeFiller": "light",
+            "preserveOrder": true,
+            "minSegmentDuration": 10,
+            "legalReview": true,
+            "protectPolicyStatements": true,
+            "noSubstantiveCuts": true
+          },
+          "targetDurationRatio": 0.95,
+          "tags": ["compliance", "legal", "training", "mandatory"]
+        }
+      ]
+    },
+    {
+      "id": "creative",
+      "name": "Creative & Entertainment",
+      "icon": "🎬",
+      "description": "For creative projects, short films, sketches, and entertainment content",
+      "presets": [
+        {
+          "id": "short-film",
+          "name": "Short Film Pacing",
+          "mode": "balanced",
+          "prompt": "Optimize pacing for this short film:\n1. Preserve dramatic beats and emotional moments\n2. Tighten dialogue scenes - cut between lines faster\n3. Remove on-the-nose dialogue (trust the audience)\n4. Keep visual storytelling over exposition\n5. Preserve silence when it builds tension\n6. Cut any scene that doesn't advance plot or character\n7. Maintain rhythm - vary pace between scenes\n8. Protect the ending - don't rush the resolution\n\nThink film festival ready: every frame must earn its place.",
+          "rules": {
+            "keepMarkers": true,
+            "keepSpeakers": "all",
+            "removeSilence": "selective",
+            "removeFiller": "n/a",
+            "preserveOrder": true,
+            "minSegmentDuration": 3,
+            "protectDramaticBeats": true,
+            "visualOverVerbal": true,
+            "pacingRhythm": true
+          },
+          "targetDurationRatio": 0.75,
+          "tags": ["film", "narrative", "festival", "cinematic"]
+        },
+        {
+          "id": "comedy-sketch",
+          "name": "Comedy Sketch Timing",
+          "mode": "aggressive",
+          "prompt": "Tighten this comedy sketch for maximum laughs:\n1. Cut to the punchline faster - remove setup bloat\n2. Remove jokes that don't land (no audience laugh/reaction)\n3. Keep rule of three structures intact\n4. Preserve callbacks and running gags\n5. Cut dead air after punchlines (trust the laugh)\n6. Remove explanatory dialogue after jokes\n7. Keep physical comedy beats at full length\n8. End on the biggest laugh - cut aftermath\n\nComedy is timing. If it doesn't serve the laugh, cut it.",
+          "rules": {
+            "keepMarkers": false,
+            "keepSpeakers": "all",
+            "removeSilence": true,
+            "removeFiller": true,
+            "preserveOrder": true,
+            "minSegmentDuration": 2,
+            "protectPunchlines": true,
+            "removeUnfunnyJokes": true,
+            "endOnHighNote": true
+          },
+          "targetDurationRatio": 0.65,
+          "tags": ["comedy", "sketch", "timing", "entertainment"]
+        },
+        {
+          "id": "music-video",
+          "name": "Music Video Rhythm",
+          "mode": "aggressive",
+          "prompt": "Edit this to match music video aesthetics:\n1. Sync cuts to beat drops and musical transitions\n2. Remove any segment that fights the rhythm\n3. Keep performance energy high throughout\n4. Cut between angles frequently (2-4 second average)\n5. Remove any dialogue/narration unless stylized\n6. Preserve visual motifs and recurring imagery\n7. Build intensity with cut frequency\n8. Match genre expectations (fast cuts for upbeat, slow for ballads)\n\nThe music dictates the edit. Serve the song first.",
+          "rules": {
+            "keepMarkers": false,
+            "keepSpeakers": "none",
+            "removeSilence": true,
+            "removeFiller": "n/a",
+            "preserveOrder": false,
+            "minSegmentDuration": 1,
+            "maxSegmentDuration": 5,
+            "beatSynced": true,
+            "performancePriority": true,
+            "genreMatching": true
+          },
+          "targetDurationRatio": 0.5,
+          "tags": ["music", "rhythm", "performance", "stylized"]
+        }
+      ]
+    },
+    {
+      "id": "social",
+      "name": "Social Media Native",
+      "icon": "📱",
+      "description": "Platform-specific optimization for TikTok, Reels, Shorts, and other social formats",
+      "presets": [
+        {
+          "id": "tiktok-hook",
+          "name": "TikTok Viral Hook",
+          "mode": "aggressive",
+          "prompt": "Create a TikTok-optimized cut:\n1. HOOK in first 1-2 seconds - start mid-action or with bold statement\n2. No intro, no 'hey guys', no setup - jump straight in\n3. Cut every 2-4 seconds to maintain attention\n4. Remove any explanation that slows momentum\n5. Keep only the most relatable/emotional/shocking moments\n6. Add pattern interrupts (angle changes, zooms, text moments)\n7. End with engagement bait (question, CTA, cliffhanger)\n8. Ideal length: 15-30 seconds, max 45\n\nAttention is currency. Every second must earn retention.",
+          "rules": {
+            "keepMarkers": false,
+            "keepSpeakers": "main",
+            "removeSilence": true,
+            "removeFiller": true,
+            "preserveOrder": false,
+            "minSegmentDuration": 1,
+            "maxSegmentDuration": 4,
+            "hookFirst": true,
+            "patternInterrupts": true,
+            "maxTotalSeconds": 45,
+            "idealTotalSeconds": 25
+          },
+          "targetDurationRatio": 0.3,
+          "tags": ["tiktok", "viral", "hook", "retention"]
+        },
+        {
+          "id": "youtube-shorts",
+          "name": "YouTube Shorts Format",
+          "mode": "aggressive",
+          "prompt": "Optimize for YouTube Shorts:\n1. Vertical framing priority (crop to center subject)\n2. Hook within 3 seconds with visual or verbal punch\n3. One idea per Short - don't try to cover multiple topics\n4. Cut ruthlessly to under 60 seconds\n5. Remove channel intros, outros, subscribe asks\n6. Keep content evergreen (avoid date references)\n7. End with clear CTA or loopable ending\n8. Maintain watch time - no slow sections\n\nDesigned for the Shorts feed algorithm and swipe behavior.",
+          "rules": {
+            "keepMarkers": false,
+            "keepSpeakers": "main",
+            "removeSilence": true,
+            "removeFiller": true,
+            "preserveOrder": true,
+            "minSegmentDuration": 2,
+            "maxSegmentDuration": 8,
+            "hookFirst": true,
+            "verticalCrop": true,
+            "maxTotalSeconds": 59,
+            "singleTopic": true
+          },
+          "targetDurationRatio": 0.35,
+          "tags": ["shorts", "youtube", "vertical", "algorithm"]
+        },
+        {
+          "id": "instagram-reel",
+          "name": "Instagram Reel Aesthetic",
+          "mode": "balanced",
+          "prompt": "Create an Instagram Reel that fits the platform:\n1. Aesthetic matters - keep visually appealing shots\n2. First frame must be scroll-stopping (bold visual/text)\n3. Sync to trending audio if applicable\n4. Keep text overlay opportunities clear\n5. Remove anything that feels too polished/produced (authenticity wins)\n6. Preserve behind-the-scenes moments\n7. Cut to 7-15 seconds for max replay value, or 30-45 for storytelling\n8. End with save/share-worthy moment\n\nBalance quality with authenticity. Reels reward both.",
+          "rules": {
+            "keepMarkers": false,
+            "keepSpeakers": "all",
+            "removeSilence": true,
+            "removeFiller": true,
+            "preserveOrder": true,
+            "minSegmentDuration": 2,
+            "maxSegmentDuration": 6,
+            "aestheticPriority": true,
+            "textOverlaySpace": true,
+            "authenticFeel": true,
+            "idealTotalSeconds": 12
+          },
+          "targetDurationRatio": 0.4,
+          "tags": ["reels", "instagram", "aesthetic", "authentic"]
+        },
+        {
+          "id": "linkedin-professional",
+          "name": "LinkedIn Professional Post",
+          "mode": "balanced",
+          "prompt": "Adapt this for LinkedIn professional audience:\n1. Lead with business insight or lesson learned\n2. Remove casual language, keep professional tone\n3. Cut to 30-90 seconds (LinkedIn users prefer substance)\n4. Keep data points and statistics visible\n5. Preserve actionable takeaways\n6. Remove entertainment-only segments\n7. End with thought-provoking question or insight\n8. Maintain credibility - no hype or clickbait\n\nProfessional development content. Value-driven, not viral-driven.",
+          "rules": {
+            "keepMarkers": false,
+            "keepSpeakers": "expert",
+            "removeSilence": "moderate",
+            "removeFiller": true,
+            "preserveOrder": true,
+            "minSegmentDuration": 5,
+            "maxSegmentDuration": 15,
+            "professionalTone": true,
+            "dataVisible": true,
+            "actionableTakeaways": true,
+            "minTotalSeconds": 30,
+            "maxTotalSeconds": 90
+          },
+          "targetDurationRatio": 0.5,
+          "tags": ["linkedin", "professional", "b2b", "thought-leadership"]
+        }
+      ]
+    },
+    {
+      "id": "live",
+      "name": "Live Stream & Webinar",
+      "icon": "🔴",
+      "description": "Post-processing live recordings, streams, and webinars into on-demand content",
+      "presets": [
+        {
+          "id": "stream-highlights",
+          "name": "Stream Highlights Package",
+          "mode": "aggressive",
+          "prompt": "Extract the best moments from this live stream:\n1. Identify peak viewer engagement moments (chat spikes, reactions)\n2. Keep clutch plays, big reveals, unexpected moments\n3. Remove waiting screens, loading, bathroom breaks\n4. Cut streamer housekeeping (donations, subs, tech talk)\n5. Preserve community interaction highlights\n6. Remove failed attempts unless funny\n7. Keep intro hook and outro sign-off\n8. Compile into 5-10 minute highlight reel\n\nCapture the energy without the downtime. Make non-viewers wish they were there.",
+          "rules": {
+            "keepMarkers": false,
+            "keepSpeakers": "streamer",
+            "removeSilence": true,
+            "removeFiller": true,
+            "preserveOrder": false,
+            "minSegmentDuration": 5,
+            "maxSegmentDuration": 30,
+            "engagementBased": true,
+            "removeHousekeeping": true,
+            "targetMinutes": 7
+          },
+          "targetDurationRatio": 0.15,
+          "tags": ["stream", "highlights", "gaming", "compilation"]
+        },
+        {
+          "id": "webinar-ondemand",
+          "name": "Webinar On-Demand Version",
+          "mode": "balanced",
+          "prompt": "Convert this live webinar to on-demand format:\n1. Remove all 'can you hear me?' and tech checks\n2. Cut waiting room time and late arrivals\n3. Keep all presentation content intact\n4. Remove live-only elements ('type in chat', 'raise hand')\n5. Preserve Q&A but edit questions for clarity\n6. Remove promotional segments unless evergreen\n7. Keep polls/results if relevant to content\n8. Add chapter markers for sections\n\nMake it feel like it was recorded for on-demand, not repurposed from live.",
+          "rules": {
+            "keepMarkers": true,
+            "keepSpeakers": "all",
+            "removeSilence": true,
+            "removeFiller": true,
+            "preserveOrder": true,
+            "minSegmentDuration": 8,
+            "removeLiveOnlyElements": true,
+            "cleanQuestions": true,
+            "chapterMarkers": true
+          },
+          "targetDurationRatio": 0.7,
+          "tags": ["webinar", "ondemand", "evergreen", "b2b"]
+        },
+        {
+          "id": "podcast-live",
+          "name": "Live Podcast to Regular Episode",
+          "mode": "safe",
+          "prompt": "Edit this live podcast recording to regular episode quality:\n1. Remove pre-show and post-show chatter\n2. Cut sponsor reads unless part of regular episode\n3. Keep all main conversation intact\n4. Remove live audience interaction unless essential\n5. Preserve natural flow between hosts\n6. Cut technical difficulties and restarts\n7. Keep improvised moments that landed well\n8. Maintain episode structure (intro, segments, outro)\n\nListeners shouldn't be able to tell it was recorded live.",
+          "rules": {
+            "keepMarkers": true,
+            "keepSpeakers": "hosts+guests",
+            "removeSilence": "moderate",
+            "removeFiller": true,
+            "preserveOrder": true,
+            "minSegmentDuration": 10,
+            "removePrePostShow": true,
+            "maintainStructure": true,
+            "seamlessEdit": true
+          },
+          "targetDurationRatio": 0.85,
+          "tags": ["podcast", "live", "episode", "audio-first"]
+        }
+      ]
+    }
+  ],
+  "globalPresets": [
+    {
+      "id": "ultra-safe",
+      "name": "Ultra Safe (Minimal Cuts)",
+      "mode": "safe",
+      "prompt": "Make only absolutely necessary cuts:\n1. Remove only technical errors and false starts\n2. Keep everything else intact\n3. Preserve all content, context, and nuance\n4. Cut only silences over 5 seconds\n5. Remove obvious filler words sparingly\n6. Maintain original pacing and rhythm\n7. No reordering of segments\n8. This is essentially a light polish, not a rough cut\n\nUse when content is already tight and only needs cleanup.",
+      "rules": {
+        "keepMarkers": true,
+        "keepSpeakers": "all",
+        "removeSilence": ">5sec-only",
+        "removeFiller": "minimal",
+        "preserveOrder": true,
+        "minSegmentDuration": 15,
+        "noReordering": true,
+        "preserveEverything": true
+      },
+      "targetDurationRatio": 0.98,
+      "tags": ["safe", "minimal", "polish", "preserve"]
+    },
+    {
+      "id": "maximum-compression",
+      "name": "Maximum Compression",
+      "mode": "aggressive",
+      "prompt": "Achieve maximum duration reduction while retaining coherence:\n1. Extract only core message/thesis\n2. Remove all examples unless critical\n3. Cut all repetition and restatement\n4. Remove introductions and conclusions unless essential\n5. Keep only one supporting point per argument\n6. Remove all hedging and qualification\n7. Cut to bare minimum for basic comprehension\n8. Accept loss of nuance for brevity\n\nUse when you need the absolute shortest viable version.",
+      "rules": {
+        "keepMarkers": false,
+        "keepSpeakers": "main",
+        "removeSilence": true,
+        "removeFiller": true,
+        "preserveOrder": false,
+        "minSegmentDuration": 2,
+        "coreMessageOnly": true,
+        "acceptNuanceLoss": true
+      },
+      "targetDurationRatio": 0.2,
+      "tags": ["aggressive", "compression", "minimum", "essential"]
+    },
+    {
+      "id": "accessibility-first",
+      "name": "Accessibility First",
+      "mode": "safe",
+      "prompt": "Prioritize accessibility and clarity:\n1. Maintain clear speech pacing - don't cut too tight\n2. Preserve all context clues and identifiers\n3. Keep speaker identification clear\n4. Remove only excessive filler, keep natural speech patterns\n5. Maintain pauses for cognitive processing\n6. Keep topic transitions explicit\n7. Preserve emphasis and important repetitions\n8. Ensure captions will be accurate and readable\n\nOptimize for viewers who rely on captions or have processing differences.",
+      "rules": {
+        "keepMarkers": true,
+        "keepSpeakers": "all",
+        "removeSilence": "excessive-only",
+        "removeFiller": "light",
+        "preserveOrder": true,
+        "minSegmentDuration": 8,
+        "clearPacing": true,
+        "explicitTransitions": true,
+        "captionFriendly": true
+      },
+      "targetDurationRatio": 0.9,
+      "tags": ["accessibility", "captions", "clarity", "inclusive"]
+    }
+  ],
+  "customPromptSlots": [
+    {
+      "id": "custom-1",
+      "name": "Custom Prompt 1",
+      "prompt": "",
+      "mode": "balanced",
+      "rules": {},
+      "tags": ["custom"]
+    },
+    {
+      "id": "custom-2",
+      "name": "Custom Prompt 2",
+      "prompt": "",
+      "mode": "balanced",
+      "rules": {},
+      "tags": ["custom"]
+    },
+    {
+      "id": "custom-3",
+      "name": "Custom Prompt 3",
+      "prompt": "",
+      "mode": "balanced",
+      "rules": {},
+      "tags": ["custom"]
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Rough Cut</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="js/CSInterface.js"></script>
+    <script src="main.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <nav class="nav-menu">
+                <button class="nav-item active" data-view="analyze">
+                    <span class="icon">📊</span>
+                    <span>Analyze</span>
+                </button>
+                <button class="nav-item" data-view="preview">
+                    <span class="icon">👁️</span>
+                    <span>Preview</span>
+                </button>
+                <button class="nav-item" data-view="presets">
+                    <span class="icon">⚙️</span>
+                    <span>Presets</span>
+                </button>
+                <button class="nav-item" data-view="history">
+                    <span class="icon">📜</span>
+                    <span>History</span>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="sequence-info">
+                    <span class="label">Active Sequence:</span>
+                    <span id="sequenceName" class="sequence-name">No sequence selected</span>
+                </div>
+                <div class="top-actions">
+                    <button id="btnRefresh" class="btn btn-secondary" title="Refresh sequence info">
+                        🔄 Refresh
+                    </button>
+                    <button id="btnSettings" class="btn btn-secondary" title="Settings">
+                        ⚙️
+                    </button>
+                </div>
+            </header>
+
+            <!-- Analyze View -->
+            <div id="view-analyze" class="view active">
+                <!-- Provider Configuration -->
+                <section class="card">
+                    <h2 class="card-title">AI Provider</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="provider">Provider</label>
+                            <select id="provider" class="form-control">
+                                <option value="gemini">Google Gemini</option>
+                                <option value="openai">OpenAI</option>
+                                <option value="grok">xAI Grok</option>
+                                <option value="qwen">Alibaba Qwen</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="model">Model</label>
+                            <input type="text" id="model" class="form-control" placeholder="e.g., gemini-1.5-pro">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="apiKey">API Key</label>
+                            <div class="input-with-button">
+                                <input type="password" id="apiKey" class="form-control" placeholder="Enter API key">
+                                <button id="btnTestConnection" class="btn btn-secondary">Test</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Prompt Configuration -->
+                <section class="card">
+                    <h2 class="card-title">Prompt & Goal</h2>
+                    <div class="form-group">
+                        <label for="projectGoal">Project Goal</label>
+                        <input type="text" id="projectGoal" class="form-control" placeholder="e.g., Create engaging YouTube intro">
+                    </div>
+                    <div class="form-group">
+                        <label for="userPrompt">Analysis Prompt</label>
+                        <textarea id="userPrompt" class="form-control" rows="4" placeholder="Describe what you want to keep in the final cut..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="presetPrompt">Load Preset</label>
+                        <select id="presetPrompt" class="form-control">
+                            <option value="">-- Select Preset --</option>
+                            <option value="youtube">YouTube Video</option>
+                            <option value="interview">Interview</option>
+                            <option value="vlog">Vlog</option>
+                            <option value="news">News Package</option>
+                            <option value="talkshow">Talk Show</option>
+                        </select>
+                    </div>
+                </section>
+
+                <!-- Target Duration -->
+                <section class="card">
+                    <h2 class="card-title">Target Duration</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="targetDuration">Target</label>
+                            <div class="duration-input">
+                                <input type="number" id="targetMinutes" class="form-control" min="0" max="999" value="10" placeholder="Min">
+                                <span>:</span>
+                                <input type="number" id="targetSeconds" class="form-control" min="0" max="59" value="0" placeholder="Sec">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="tolerance">Tolerance (±sec)</label>
+                            <input type="number" id="tolerance" class="form-control" min="0" max="300" value="15">
+                        </div>
+                        <div class="form-group">
+                            <label for="minClip">Min Clip (sec)</label>
+                            <input type="number" id="minClip" class="form-control" min="0" max="60" value="2">
+                        </div>
+                        <div class="form-group">
+                            <label for="maxClip">Max Clip (sec)</label>
+                            <input type="number" id="maxClip" class="form-control" min="0" max="600" value="120">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Cut Mode & Rules -->
+                <section class="card">
+                    <h2 class="card-title">Cut Mode & Rules</h2>
+                    <div class="form-group">
+                        <label>Cut Mode</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="cutMode" value="safe" checked>
+                                <span class="radio-text">Safe</span>
+                                <span class="radio-desc">Only filler, silence, retakes</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="cutMode" value="balanced">
+                                <span class="radio-text">Balanced</span>
+                                <span class="radio-desc">Summarize without breaking flow</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="cutMode" value="aggressive">
+                                <span class="radio-text">Aggressive</span>
+                                <span class="radio-desc">Hit target duration ASAP</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="cutMode" value="story-preserve">
+                                <span class="radio-text">Story Preserve</span>
+                                <span class="radio-desc">Keep hook, context, payoff</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Rules</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="keepMarkers" checked>
+                                Keep segments with markers
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="removeSilence" checked>
+                                Remove silence gaps
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="removeFiller" checked>
+                                Remove filler words
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="preserveOrder" checked>
+                                Preserve chronological order
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="keepSpeakers">Keep Speakers (optional)</label>
+                        <input type="text" id="keepSpeakers" class="form-control" placeholder="e.g., Host, Interviewer (comma separated)">
+                    </div>
+                </section>
+
+                <!-- Action Buttons -->
+                <section class="card action-card">
+                    <div class="action-buttons">
+                        <button id="btnAnalyze" class="btn btn-primary btn-lg">
+                            🔍 Analyze Sequence
+                        </button>
+                        <button id="btnPreview" class="btn btn-secondary btn-lg" disabled>
+                            👁️ Preview Cuts
+                        </button>
+                        <button id="btnApply" class="btn btn-success btn-lg" disabled>
+                            ✂️ Apply to Duplicate
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Preview View -->
+            <div id="view-preview" class="view">
+                <section class="card">
+                    <h2 class="card-title">Cut Preview</h2>
+                    <div id="previewSummary" class="preview-summary">
+                        <!-- Dynamic summary will be inserted here -->
+                    </div>
+                    <div id="segmentsList" class="segments-list">
+                        <!-- Segment items will be inserted here -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Presets View -->
+            <div id="view-presets" class="view">
+                <section class="card">
+                    <h2 class="card-title">Prompt Presets</h2>
+                    <div id="presetsList" class="presets-list">
+                        <!-- Preset items will be inserted here -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- History View -->
+            <div id="view-history" class="view">
+                <section class="card">
+                    <h2 class="card-title">Job History</h2>
+                    <div id="historyList" class="history-list">
+                        <!-- History items will be inserted here -->
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Status Bar / Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay hidden">
+            <div class="loading-content">
+                <div class="skeleton-loader">
+                    <div class="skeleton-line"></div>
+                    <div class="skeleton-line short"></div>
+                    <div class="skeleton-line"></div>
+                </div>
+                <p id="loadingText" class="loading-text">Analyzing sequence...</p>
+                <progress id="progressBar" class="progress-bar" max="100" value="0"></progress>
+            </div>
+        </div>
+
+        <!-- Error Toast -->
+        <div id="errorToast" class="toast toast-error hidden">
+            <span class="toast-icon">❌</span>
+            <span id="errorMessage" class="toast-message"></span>
+            <button class="toast-close" onclick="hideErrorToast()">×</button>
+        </div>
+
+        <!-- Success Toast -->
+        <div id="successToast" class="toast toast-success hidden">
+            <span class="toast-icon">✅</span>
+            <span id="successMessage" class="toast-message"></span>
+            <button class="toast-close" onclick="hideSuccessToast()">×</button>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

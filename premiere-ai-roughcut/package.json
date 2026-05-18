@@ -1,0 +1,33 @@
+{
+  "name": "premiere-ai-roughcut",
+  "version": "1.0.0",
+  "description": "Premiere Pro extension for AI-powered rough cut editing",
+  "main": "ai-orchestrator/src/orchestrator.js",
+  "scripts": {
+    "test": "node build/test-extension.js",
+    "build": "./build.sh",
+    "bridge": "node premiere-bridge/src/bridge.js",
+    "panel:dev": "echo \"Open panel-ui folder in CEP extensions directory\"",
+    "install": "echo \"See build/INSTALL.md for installation instructions\""
+  },
+  "keywords": [
+    "premiere-pro",
+    "extension",
+    "cep",
+    "ai",
+    "video-editing",
+    "rough-cut",
+    "gemini",
+    "openai",
+    "grok",
+    "qwen"
+  ],
+  "author": "Premiere AI Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
